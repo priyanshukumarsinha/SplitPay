@@ -1,16 +1,17 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { FaUser } from 'react-icons/fa'
 import { RiLockPasswordLine } from 'react-icons/ri'
 import { LuEye } from 'react-icons/lu'
 import { IoIosEye } from 'react-icons/io'
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { login } from '../store/authSlice'
 import ErrorComponent from '../components/ErrorComponent'
 import SuccessComponent from '../components/SuccessComponent'
 import { setError, setSuccess } from '../store/authSlice'
 import { SERVER_URI } from '../constants.js'
+import { saveLogin } from '../utils/api.js'
 
 
 const LoginPage = () => {
@@ -66,7 +67,6 @@ const LoginPage = () => {
         // create request to login user
         const response = await fetch(`${SERVER_URI}/api/user/login`, options)
         const responseData = await response.json()
-        console.log(responseData.status)
 
         // if error, set error state
         if(responseData.status == 'error'){
@@ -75,19 +75,15 @@ const LoginPage = () => {
             dispatch(setSuccess(''))
         } else {
 
-            // store cookies in local storage
-            localStorage.setItem('accessToken', (responseData.data.accessToken))
-            localStorage.setItem('refreshToken', (responseData.data.refreshToken))
-
-            // if success, store user data in local storage
-            localStorage.setItem('user', JSON.stringify(responseData.data))
+            // if success, store the user and the tokens in local storage
+            saveLogin(responseData.data)
 
             // set the store with user data
             
             // if success, set success state and set error state to empty
             
             dispatch(setSuccess(responseData.message))
-            dispatch(login(responseData.data))
+            dispatch(login({ user: responseData.data.user }))
             
             setTimeout(() => {
                 dispatch(setError(''))
@@ -164,7 +160,7 @@ const LoginPage = () => {
                 </p>
 
                 <p className='w-full text-center text-xs text-gray-500 p-5 mt-20'>
-                    Click “Sign up” to agree to SplitPay's Terms of Service and acknowledge that SplitPay's Privacy Policy applies to you.
+                    Click “Sign up” to agree to SplitPay&apos;s Terms of Service and acknowledge that SplitPay&apos;s Privacy Policy applies to you.
                 </p>
 
 

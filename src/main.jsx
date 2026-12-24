@@ -12,7 +12,7 @@ import LoginPage from './pages/LoginPage.jsx';
 import SignupPage from './pages/SignupPage.jsx';
 
 import {store} from './store/store.js'
-import { Provider, useSelector } from 'react-redux';
+import { Provider } from 'react-redux';
 import MakeaGroupPage from './pages/MakeaGroupPage.jsx';
 
 import GroupPage from './pages/GroupPage.jsx';

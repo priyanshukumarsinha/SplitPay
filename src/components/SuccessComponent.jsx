@@ -1,42 +1,23 @@
-import React, { useEffect, useState } from 'react'
-import { MdErrorOutline } from 'react-icons/md'
-import { VscError } from 'react-icons/vsc'
+import { useEffect } from 'react'
+import { MdCheckCircleOutline } from 'react-icons/md'
 import { useDispatch, useSelector } from 'react-redux'
 import { setSuccess } from '../store/authSlice'
 
 const SuccessComponent = () => {
-    const success = useSelector(state => state.auth.success)
-    const [widthLength, setWidthLength] = useState('100')
-    const dispatch = useDispatch();
-    useEffect(() => {
-      let i = 100
-      setInterval(() => {
-          setWidthLength(`${i--}%`);
-      }, 20)
+  const success = useSelector(state => state.auth.success)
+  const dispatch = useDispatch()
 
-      clearInterval();
+  useEffect(() => {
+    if (!success) return
+    const timer = setTimeout(() => dispatch(setSuccess('')), 3000)
+    return () => clearTimeout(timer)
+  }, [success, dispatch])
 
-      setTimeout(() => {
-          dispatch(setSuccess(''));
-          setWidthLength('100%');
-      }, 2000);
-
-      clearTimeout();
-    }, [success]);
-
-    useEffect(() => {
-        document.getElementById('successLoader').style.width = widthLength
-    }, [widthLength]);
-
+  if (!success) return null
   return (
-    <div className= {`rounded-lg bg-successMsg fixed top-0 right-0 flex flex-col items-end  ${success===''? 'hidden' :''}`}>
-        <div className='p-5 flex justify-end items-center gap-10 px-10 transition-all ease-out'>
-            <MdErrorOutline />
-            Success : {success}
-            <VscError />
-            
-        </div>
-        <div id='successLoader' className={`p-[2px] bg-green-900`}></div>
+    <div role='status' className='rounded-lg bg-successMsg text-background fixed top-3 right-3 z-[60] p-5 flex items-center gap-3 max-w-[90%]'>
+      <MdCheckCircleOutline className='shrink-0' />
+      {success}
     </div>
   )
 }

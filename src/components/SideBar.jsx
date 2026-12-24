@@ -1,51 +1,26 @@
-import React, { useState } from 'react'
 import { FaUser } from 'react-icons/fa'
 import { useSelector } from 'react-redux'
 import { logout } from '../store/authSlice';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { SERVER_URI } from '../constants';
+import { api } from '../utils/api';
 
 const SideBar = () => {
     const user = useSelector(state => state.auth?.user?.user)
     const status = useSelector(state => state.auth?.status)
-    const email = ((user?.email)?.split('@')[0])
-                    ?.slice(0,(((user?.email).split('@')[0]).length/2)+1)
-                    ?.concat('*'.repeat((((user?.email).split('@')[0]).length-1)-(((user?.email).split('@')[0]).length/2)+1))
-                    ?.concat('@')
-                    ?.concat((user?.email).split('@')[1])
+    // shows only the start of the address, such as priy****@example.com
+    const [name = '', host = ''] = (user?.email ?? '').split('@')
+    const shown = Math.ceil(name.length / 2)
+    const email = `${name.slice(0, shown)}${'*'.repeat(name.length - shown)}@${host}`
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const logoutUser = async() => {
-        // set options for login request
-        const options = {
-            method: 'POST',
-            credentials : 'same-origin',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
-            },
-        }
-
-        // create request to login user
-        const response = await fetch(`${SERVER_URI}/api/user/logout`, options)
-        const responseData = await response.json()
-
-        if(!response){
-            return new Error('Error logging out')
-        }
-
-        else{
-        dispatch(logout());
-
-        // update the local storage
-        localStorage.clear();
-        }
-
-        // redirect to login page
-        // navigate('/');
-    
+        // forget the person here even if the server cannot be reached
+        await api('POST', '/user/logout').catch(() => {})
+        localStorage.clear()
+        dispatch(logout())
+        navigate('/')
     }
 
     if(status) return (
@@ -54,18 +29,6 @@ const SideBar = () => {
             <FaUser className='text-white text-xl'/>
             <p className='text-white'>
                 Profile
-            </p>
-        </div>
-        <div className='flex gap-5 px-10'>
-            <FaUser className='text-white text-xl'/>
-            <p className='text-white'>
-                Previous Transactions
-            </p>
-        </div>
-        <div className='flex gap-5 px-10'>
-            <FaUser className='text-white text-xl'/>
-            <p className='text-white'>
-                Groups [Pending Transactions]
             </p>
         </div>
 

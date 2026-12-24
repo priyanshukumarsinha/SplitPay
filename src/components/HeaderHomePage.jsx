@@ -1,6 +1,4 @@
-import React from 'react'
 import Navbar from './Navbar'
-import { useSelector } from 'react-redux'
 
 const HeaderHomePage = () => {
   return (

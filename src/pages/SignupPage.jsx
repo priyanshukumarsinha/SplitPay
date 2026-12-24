@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { FaUser } from 'react-icons/fa'
 import { RiLockPasswordLine } from 'react-icons/ri'
 import { LuEye } from 'react-icons/lu'
@@ -10,6 +10,7 @@ import { useDispatch } from 'react-redux'
 import { login } from '../store/authSlice.js'
 import { setError, setSuccess } from '../store/authSlice.js'
 import { SERVER_URI } from '../constants.js'
+import { saveLogin } from '../utils/api.js'
 
 const SignupPage = () => {
     const [passwordVisible, setPasswordVisible] = useState(false)
@@ -94,10 +95,10 @@ const SignupPage = () => {
             dispatch(setSuccess(''));
         } else {
             // if success, store user data in local storage
-            localStorage.setItem('user', JSON.stringify(responseData.data))
+            saveLogin(responseData.data)
 
             // set the store with user data
-            dispatch(login(responseData.data))
+            dispatch(login({ user: responseData.data.user }))
 
             // if success, set success state and set error state to empty
 
@@ -216,7 +217,7 @@ const SignupPage = () => {
                 </p>
 
                 <p className='w-full text-center text-xs text-gray-500 p-5'>
-                Click “Sign up” to agree to SplitPay's Terms of Service and acknowledge that SplitPay's Privacy Policy applies to you.
+                Click “Sign up” to agree to SplitPay&apos;s Terms of Service and acknowledge that SplitPay&apos;s Privacy Policy applies to you.
                 </p>
 
 

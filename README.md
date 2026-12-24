@@ -2,15 +2,16 @@
 
 A web app for sharing expenses in a group. This repository holds the site. The API is in [SplitPay_Backend](https://github.com/priyanshukumarsinha/SplitPay_Backend).
 
-> **Status: in progress.** Accounts, friends and groups are built. Adding single expenses and settling up are not finished.
+> **Status: in progress.** It records who paid what. The API and the site are not online together yet.
 
 ## What it does
 
-- Sign up and log in
-- Follow other people and see them as friends
-- Create a group with a total amount and add members
+- Sign up, log in and follow friends
+- Create a group and add members
+- Add an expense, shared equally or in parts you choose
+- See who owes whom, and the fewest payments that settle it
+- Record a payment, and look back at the history
 - Send messages inside a group
-- View a profile
 
 It does not move real money.
 
@@ -27,19 +28,21 @@ npm install
 npm run dev
 ```
 
-The API address is set in `src/constants.js`. To use your own copy of the backend, change `SERVER_URI` to its address.
+To use your own copy of the backend, put its address in `.env.local`:
+
+```
+VITE_SERVER_URI=http://localhost:3000
+```
+
+Run `npm test` for the tests and `npm run lint` for the code check.
 
 ## Folders
 
 | Folder | Holds |
 | --- | --- |
-| `src/pages` | Landing, login, sign-up, home, group and profile pages |
-| `src/components` | Headers, side bar, friends list and messages |
+| `src/pages` | Landing, login, sign-up, home and group pages |
+| `src/components/group` | Expense form, balances, history and messages |
+| `src/components` | Header, menu and friends list |
+| `src/utils` | Requests to the API, and money as text |
 | `src/store` | Login state and alerts |
-| `public/ER diagram` | Database design |
-
-## Next
-
-- Add single expenses with equal or custom shares
-- Show who owes whom
-- Settle up with the fewest payments
+| `public/ER diagram` | First database design, from before expenses |

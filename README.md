@@ -28,10 +28,10 @@ npm install
 npm run dev
 ```
 
-To use your own copy of the backend, put its address in `.env.local`:
+The site looks for the backend on `http://localhost:3000`. For any other address, such as the live site, set it before building, for example in `.env.local` or in the hosting settings:
 
 ```
-VITE_SERVER_URI=http://localhost:3000
+VITE_SERVER_URI=https://your-backend.example
 ```
 
 Run `npm test` for the tests and `npm run lint` for the code check.
